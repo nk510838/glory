@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Ice Fishing Live | Glory Casino</title>
+  <meta name="description" content="Spin the wheel and catch big wins today on Ice Fishing Live" />
+  <link rel="preload" as="image" href="frame.avif" fetchpriority="high" />
+  <link rel="preload" as="image" href="girls.avif" media="(min-width: 901px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="girls_mob.avif" media="(max-width: 900px)" fetchpriority="high" />
+  <link rel="preload" href="Inter-Bold.3Li24EpX.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'InterBold';
+      src: url('Inter-Bold.3Li24EpX.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: 'InterBold', Arial, Helvetica, sans-serif;
+      background: #0a2a6e; color: #fff;
+    }
+
+    .page {
+      position: relative; width: 100%; height: 100%; min-height: 100dvh;
+      overflow: hidden; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start;
+    }
+
+    .bg { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 0; }
+    .bg-desktop { background-image: url('background.avif'); display: block; }
+    .bg-mobile { background-image: url('background_mob.avif'); display: none; }
+
+    .header {
+      position: relative; z-index: 30; width: 100%; display: flex; justify-content: center;
+      padding-top: max(16px, env(safe-area-inset-top)); flex-shrink: 0;
+    }
+    .logo {
+      height: 58px; width: auto; object-fit: contain;
+      filter: drop-shadow(0 2px 12px rgba(0,0,0,0.45));
+    }
+
+    .title {
+      position: relative; z-index: 30; width: min(96vw, 1100px);
+      margin: 10px auto 0; padding: 0 12px;
+      text-align: center; text-wrap: balance;
+      font-size: clamp(18px, 2.35vw, 32px); font-weight: 700;
+      letter-spacing: clamp(0.2px, 0.06vw, 0.8px);
+      line-height: 1.18; text-transform: uppercase;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.5), 0 0 28px rgba(80,160,255,0.35);
+      flex: 0 0 auto;
+    }
+    .title .title-main, .title .title-last { display: block; }
+
+    .stage {
+      position: relative; z-index: 10; flex: 1; width: 100%;
+      display: flex; align-items: center; justify-content: center; min-height: 0;
+    }
+
+    .girls-desktop {
+      position: absolute; left: 50%; top: 68%; transform: translate(-50%, -30%);
+      width: min(96vw, 1480px); pointer-events: none; z-index: 5; display: block;
+    }
+    .girls-desktop img { width: 100%; height: auto; display: block; }
+
+    .girls-mobile {
+      display: none;
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: min(112vw, 520px);
+      max-width: none;
+      z-index: 6; /* Keep the character image behind the wheel */
+      pointer-events: none;
+      overflow: visible;
+    }
+    .girls-mobile img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .wheel-wrap {
+      position: relative; z-index: 15;
+      width: min(38vw, 480px); aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    }
+    .wheel-inner { position: relative; width: 100%; height: 100%; }
+
+    .frame {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+      z-index: 4; pointer-events: none; filter: drop-shadow(0 10px 26px rgba(0,30,100,0.5));
+    }
+
+    .disk {
+      position: absolute; top: 50%; left: 50%; width: 76%; height: 76%;
+      transform: translate(-50%, -50%); border-radius: 50%; z-index: 1;
+      will-change: transform; transition: transform 5s cubic-bezier(0.12, 0.78, 0.18, 1);
+    }
+    .disk > img.disk-img {
+      width: 100%; height: 100%; object-fit: contain; border-radius: 50%; display: block;
+    }
+
+    .segments {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      border-radius: 50%; z-index: 2; pointer-events: none;
+    }
+
+    .seg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+    }
+    .seg-inner {
+      position: absolute;
+      width: 88px;
+      left: -44px;
+      top: -1.15em;
+      text-align: center;
+      font-size: clamp(7.5px, 1vw, 12px);
+      font-weight: 700;
+      color: #0a3a88;
+      line-height: 1.1;
+      letter-spacing: -0.25px;
+      text-shadow: 0 0.5px 0 rgba(255,255,255,0.7);
+      white-space: pre-line;
+    }
+
+    .center-logo {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 34%; z-index: 5; pointer-events: none;
+    }
+    .center-logo img {
+      width: 100%; height: auto; display: block; filter: drop-shadow(0 3px 10px rgba(0,0,0,0.4));
+    }
+
+    .cta-wrap {
+      position: relative; z-index: 25; margin-top: -1vh; margin-bottom: 1vh;
+      display: flex; flex-direction: column; align-items: center; flex-shrink: 0;
+    }
+
+    .play-btn {
+      position: relative; display: inline-block; border: none; background: transparent;
+      cursor: pointer; padding: 0; -webkit-appearance: none; appearance: none;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .play-btn:hover { transform: scale(1.05); filter: brightness(1.08); }
+    .play-btn:active { transform: scale(0.96); }
+
+    .play-desktop { display: block; width: min(250px, 24vw); height: auto; }
+    .play-mobile { display: none; width: min(260px, 68vw); height: auto; }
+
+    .play-label {
+      position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(18px, 2.4vw, 30px); font-weight: 700; color: #0a3a8a;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.5); letter-spacing: 2.5px;
+      pointer-events: none;
+    }
+
+    .footer-logo {
+      position: relative; z-index: 20;
+      padding-bottom: max(14px, env(safe-area-inset-bottom)); flex-shrink: 0;
+    }
+    .footer-logo img {
+      height: 48px; width: auto; opacity: 0.95;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35));
+    }
+
+
+    .bonus-overlay {
+      position: fixed; inset: 0; z-index: 1000; display: none;
+      align-items: center; justify-content: center; padding: 22px;
+      background: rgba(0, 8, 35, .78); backdrop-filter: blur(5px);
+    }
+    .bonus-overlay.show { display: flex; animation: overlayIn .25s ease both; }
+    .bonus-popup {
+      width: min(92vw, 440px); padding: 34px 26px 28px; text-align: center;
+      border: 2px solid #b9eaff; border-radius: 24px;
+      background: linear-gradient(145deg, #f1fbff 0%, #b9e7ff 48%, #e7f8ff 100%);
+      color: #0649b5; box-shadow: 0 18px 60px rgba(0,0,0,.5), inset 0 0 22px rgba(255,255,255,.9);
+      transform: translateY(12px) scale(.94); animation: popupIn .35s ease forwards;
+    }
+    .bonus-popup h2 {
+      font-size: clamp(23px, 5vw, 31px); line-height: 1.2; font-weight: 800;
+      text-shadow: 0 1px 0 #fff; margin-bottom: 24px;
+    }
+    .claim-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 190px; min-height: 58px; padding: 14px 28px;
+      border: 0; border-radius: 14px; cursor: pointer;
+      color: #fff; font: 800 21px 'InterBold', Arial, sans-serif;
+      letter-spacing: 1px; text-decoration: none;
+      background: linear-gradient(180deg, #ffdf55, #f49a00);
+      box-shadow: 0 5px 0 #b96b00, 0 9px 20px rgba(0,70,160,.25);
+    }
+    .claim-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b96b00; }
+    @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popupIn { to { transform: translateY(0) scale(1); } }
+
+    @media (max-width: 900px) {
+      .bg-desktop { display: none; }
+      .bg-mobile { display: block; }
+      .girls-desktop { display: none; }
+      .girls-mobile {
+        display: block;
+        top: -2%;
+        left: 58%;
+        transform: translateX(-50%);
+        width: min(112vw, 520px);
+        z-index: 6;
+      }
+
+      .header { padding-top: max(12px, env(safe-area-inset-top)); }
+      .logo { height: 46px; }
+
+      .title {
+        width: 96%; max-width: 520px; margin-top: 6px; padding: 0 6px;
+        font-size: clamp(15px, 4.15vw, 20px);
+        line-height: 1.16; letter-spacing: 0.15px;
+      }
+
+      .stage { align-items: flex-end; }
+      .wheel-wrap {
+        width: min(82vw, 350px);
+        margin-bottom: 0;
+        position: relative;
+        z-index: 15; /* Wheel stays in front and naturally hides the lower body */
+      }
+
+      .seg-inner {
+        width: 76px;
+        left: -38px;
+        font-size: clamp(7px, 2.1vw, 10px);
+      }
+
+      .play-desktop { display: none !important; }
+      .play-mobile { display: block !important; }
+
+      .cta-wrap { margin-top: -2.5vh; margin-bottom: 8px; }
+      .footer-logo img { height: 40px; }
+    }
+
+    @media (max-width: 380px) {
+      .wheel-wrap { width: 88vw; }
+      .title { width: 97%; font-size: clamp(14px, 4vw, 16px); line-height: 1.14; }
+      .girls-mobile { top: -1%; left: 58%; width: min(116vw, 520px); }
+      .logo { height: 40px; }
+      .footer-logo img { height: 36px; }
+      .seg-inner { width: 68px; left: -34px; font-size: 7px; }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .title { width: 96%; font-size: clamp(13px, 2.5vh, 17px); margin-top: 2px; line-height: 1.1; }
+      .girls-mobile { display: none; }
+      .wheel-wrap { width: min(40vh, 260px); }
+      .logo { height: 32px; }
+      .footer-logo img { height: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="bg bg-desktop" aria-hidden="true"></div>
+    <div class="bg bg-mobile" aria-hidden="true"></div>
+
+    <header class="header">
+      <img class="logo" src="logo_glory.svg" alt="Glory Casino" decoding="async" />
+    </header>
+
+    <h1 class="title"><span class="title-main">SPIN THE WHEEL AND CATCH BIG WINS</span><span class="title-last">TODAY</span></h1>
+
+    <div class="stage">
+      <div class="girls-desktop"><img src="girls.avif" alt="" width="2048" height="957" loading="eager" fetchpriority="high" decoding="async" /></div>
+      <div class="girls-mobile"><img src="girls_mob.avif" alt="" width="1068" height="622" loading="eager" fetchpriority="high" decoding="async" /></div>
+
+      <div class="wheel-wrap">
+        <div class="wheel-inner">
+          <div class="disk" id="disk">
+            <img class="disk-img" src="disk.png" alt="" decoding="async" />
+            <div class="segments" id="segments"></div>
+          </div>
+          <img class="frame" src="frame.avif" alt="" width="1380" height="1380" loading="eager" fetchpriority="high" decoding="async" />
+          <div class="center-logo">
+            <img src="game.avif" alt="Ice Fishing Live" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      <button class="play-btn" id="playBtn" type="button" aria-label="Play">
+        <img class="play-desktop" src="button.avif" alt="" decoding="async" />
+        <img class="play-mobile" src="button_mob.avif" alt="" decoding="async" />
+        <span class="play-label">PLAY</span>
+      </button>
+    </div>
+
+    <div class="footer-logo">
+      <img src="logo_glory.svg" alt="Glory Casino" />
+    </div>
+  </div>
+
+
+  <div class="bonus-overlay" id="bonusOverlay" role="dialog" aria-modal="true"
+       aria-labelledby="bonusTitle">
+    <div class="bonus-popup">
+      <h2 id="bonusTitle">125% BONUS ON THE FIRST DEPOSIT</h2>
+      <button class="claim-btn" id="claimBtn" type="button">CLAIM NOW</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var labels = [
+        "\n",
+        "\n\n",
+        "",
+        "\n",
+        "\n\n",
+        "",
+        "\n",
+        ""
+      ];
+
+      var segmentsEl = document.getElementById('segments');
+      var disk = document.getElementById('disk');
+      var playBtn = document.getElementById('playBtn');
+      var AFFILIATE = 'https://click.gloryaffilateredirect.com/3M1WaJTC?landing=4406';
+
+      var n = labels.length;
+      var step = 360 / n;
+
+      function placeLabels() {
+        segmentsEl.innerHTML = '';
+        var size = disk.offsetWidth || 300;
+        var radius = size * 0.32; // middle of the segment band
+
+        for (var i = 0; i < n; i++) {
+          // 0° at top (pointer), clockwise
+          var angleDeg = i * step + step / 2;
+          var angleRad = (angleDeg - 90) * Math.PI / 180;
+
+          var x = Math.cos(angleRad) * radius;
+          var y = Math.sin(angleRad) * radius;
+
+          var seg = document.createElement('div');
+          seg.className = 'seg';
+          seg.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+
+          var inner = document.createElement('div');
+          inner.className = 'seg-inner';
+          inner.innerHTML = labels[i].replace(/\n/g, '<br>');
+
+          // Keep text upright for bottom half
+          if (angleDeg > 90 && angleDeg < 270) {
+            inner.style.transform = 'rotate(180deg)';
+          }
+
+          seg.appendChild(inner);
+          segmentsEl.appendChild(seg);
+        }
+      }
+
+      // Place after layout
+      placeLabels();
+      window.addEventListener('resize', placeLabels);
+
+      var spinning = false;
+      var currentRotation = 0;
+      var bonusOverlay = document.getElementById('bonusOverlay');
+      var claimBtn = document.getElementById('claimBtn');
+
+      function spinAndGo() {
+        if (spinning) return;
+        spinning = true;
+        playBtn.disabled = true;
+        playBtn.style.pointerEvents = 'none';
+        playBtn.style.opacity = '0.85';
+
+        // The 125% BONUS sector is centered at the top in the supplied wheel image.
+        // Complete rotations keep that sector aligned with the top pointer.
+        var turns = 5 + Math.floor(Math.random() * 3);
+        var from = currentRotation;
+        var to = from + turns * 360;
+
+        disk.style.transition = 'none';
+        disk.style.transform = 'translate(-50%, -50%) rotate(' + from + 'deg)';
+        void disk.offsetWidth;
+
+        requestAnimationFrame(function () {
+          disk.style.transition = 'transform 5s cubic-bezier(0.12, 0.78, 0.18, 1)';
+          disk.style.transform = 'translate(-50%, -50%) rotate(' + to + 'deg)';
+        });
+
+        currentRotation = to;
+
+        window.setTimeout(function () {
+          bonusOverlay.classList.add('show');
+          playBtn.style.opacity = '1';
+        }, 5150);
+      }
+
+      claimBtn.addEventListener('click', function () {
+        window.location.href = AFFILIATE;
+      });
+
+      playBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        spinAndGo();
+      });
+
+      document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+    })();
+  </script>
+</body>
+</html>
